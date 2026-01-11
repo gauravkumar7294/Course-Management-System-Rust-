@@ -1,0 +1,80 @@
+Rust follow the snake_case for the file name.
+     - hello_world
+
+
+     src/
+          ├── main.rs        # default
+          └── bin/
+                ├── api.rs
+                ├── worker.rs
+                └── cli.rs
+
+        To run the specific file.
+              cargo run --bin api
+              cargo run --bin worker
+              cargo run --bin cli
+
+        Generally cargo run will run the main.rs (Binary Target)
+
+        We can explicitly define binaries.
+           - [[bin]]
+                name = "my_app"
+                path = "src/custom_main.rs"
+
+                 cargo.toml
+                    - Dependencies
+
+
+    String - Dynamic Length Strings - Heap Allocated
+    &str   - Fixed Length Strings  - Special Memory   
+
+
+    Solve Memory Management Issues:
+                               - Memory Allocation
+                               - Initialize the Memory
+                               - Free Memory
+                               - NULL           
+
+
+    Stack = Fixed Size Data
+    Heap  = Dynamic Size Data
+
+     Stack: 
+          - The size of memory to be allocated is known to the compiler.
+          - It allocates or de-allocates the memory automatically
+          - Memory Allocation and deallocation are faster .
+
+     Heap  :
+           - Memory is typically allocated dynamically at runtime.
+           - It allocates or de-allocates the memory automatically.
+           - Memory allocation and deallocation are slower.
+
+
+Ownership :
+          - The main purpose of ownership is to manage heap data can help explain why it 
+            works the way it does.
+
+          - Enables Rust to make memory safety guarantees without needing a garbage collector. 
+Ownership Rules:
+          -  Each value in Rust has a variable that's called its owner.
+          - There can be only one owner at a time.
+          - When the owner goes out of scope, the value will be dropped.          
+
+          let str1=String::from("Hello"); // str1 is the owner of Hello
+          let str2=str1;// transfer of ownership. str2 is the new owner of Hello and we have to remove str1
+          println!("str1={}",str1); Here, we are accessing the str1 which has been removed that's why it is giving  error
+
+
+Clone method is use for the deep copy of the head data. 
+
+Borrowing :
+           When you use a reference instead of passing the value itself
+          , it is called borrowing in Rust
+
+           fn area_rec(rec: &Rectangle) -> u8 {
+                 rec.length * rec.breadth
+           }
+           let result = area_rec(&rec_one);
+
+In Rust, variables are immutable by default.           
+                                                                         
